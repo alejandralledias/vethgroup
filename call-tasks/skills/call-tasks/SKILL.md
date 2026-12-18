@@ -36,26 +36,52 @@ If any create call fails because a column id is unknown, run `get_board_info` (c
 
 ## 3. Updates section (task description)
 
-Post the description with `create_update` on the task. Use HTML with `<br>` line breaks and `•` bullets. Don't use `<p>` or `<ul>` tags, because they add extra spacing. Leave **exactly one blank line between sections** (`<br><br>`) and none inside a section.
+Post the description with `create_update` on the task. Use HTML only with `<strong>`, `<br>` and `<a>`. Don't use `<p>`, `<ul>` or `<li>`, because they add extra spacing.
+
+Layout rules:
+- Each section title goes on its own line in bold, with no bullet.
+- Every line under a title is a bullet **indented one level**: four `&nbsp;` then `• `.
+- Sub-bullets are indented two levels: eight `&nbsp;` then `◦ `.
+- Leave **exactly one blank line between sections** (`<br><br>`) and none inside a section.
+- Every section is bullets, including "Where the client stands" and "Sentiment". No paragraphs.
+
+Template (`I1` = `&nbsp;&nbsp;&nbsp;&nbsp;• `, `I2` = `&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;◦ `):
 
 ```
 <a href="WISPR_SHARE_LINK">Wispr Flow recording</a><br><br>
 <strong>Task description:</strong><br>
-(Company Name). What happened on the call. Had a call with (Veth attendees) &amp; (client attendees).<br><br>
+I1 One or two lines on what the task is (what the call covered and what Veth needs to deliver).<br>
+I1 Meeting attendees:<br>
+I2 X, X and X from Veth Group<br>
+I2 X, X and X from Company Name<br><br>
 <strong>Noteworthy highlights</strong><br>
-• short bullet<br>
-• short bullet<br><br>
+I1 short bullet<br>
+I1 short bullet<br><br>
 <strong>Main points agreed</strong><br>
-• short bullet, no long descriptions<br><br>
+I1 short bullet, no long descriptions<br><br>
 <strong>Where the client stands</strong><br>
-Short paragraph.<br><br>
+I1 short bullet<br><br>
 <strong>Sentiment</strong><br>
-Sentiment of the call, if you can tell.
+I1 Sentiment of the call, if you can tell
+```
+
+This is how it should look in Monday:
+
+```
+Task description:
+    • Review the RJS Logistics recurring sync: round 2 emails, list targeting... Then deliver the Veth follow-ups in the subtasks.
+    • Meeting attendees:
+        ◦ Alejandra DL and Jesus Esquivia from Veth Group
+        ◦ Jonathan Graham from RJS Logistics
+
+Noteworthy highlights
+    • Round 2 email copy is live...
 ```
 
 Rules:
 - Make the **"Wispr Flow recording"** line the first line, with the link embedded in the text. **Leave it out** when there's no Wispr Flow call recording, or when the source was Alejandra DL's own voice note.
-- In the attendee line, list **only the people who actually attended**, never the whole calendar invite. Check Wispr Flow for this: `get_meeting_participants_enriched` (who has `spoke: true`) plus the transcript's speaker labels. Leave out invitees who show up only as calendar attendees and never spoke. If a speaker label is generic (e.g. "Intero Digital", "Speaker 2"), use cues in the transcript (people addressed by name) to identify them. If you still can't tell who it is, leave them out rather than guess. Say which side each person is on (Veth Group vs. client).
+- Join names with commas and "and" (e.g. "Aliaman Shakir, Deborah McMurray and Anton Wurr from Intero Digital"). Put the Veth Group line first, then the client line.
+- For attendees, list **only the people who actually attended**, never the whole calendar invite. Check Wispr Flow for this: `get_meeting_participants_enriched` (who has `spoke: true`) plus the transcript's speaker labels. Leave out invitees who show up only as calendar attendees and never spoke. If a speaker label is generic (e.g. "Intero Digital", "Speaker 2"), use cues in the transcript (people addressed by name) to identify them. If you still can't tell who it is, leave them out rather than guess.
 - **Don't add any closing note or sign-off.** In particular, don't add "Veth Team: Please check the subtask section…".
 
 ## 4. Subtasks
