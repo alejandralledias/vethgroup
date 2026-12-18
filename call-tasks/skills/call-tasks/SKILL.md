@@ -55,7 +55,7 @@ Sentiment of the call, if you can tell.
 
 Rules:
 - Make the **"Wispr Flow recording"** line the first line, with the link embedded in the text. **Leave it out** when there's no Wispr Flow call recording, or when the source was Alejandra DL's own voice note.
-- In the attendee line, say which side each person is on (Veth Group vs. client). Use the people who actually spoke or attended, not everyone invited.
+- In the attendee line, list **only the people who actually attended**, never the whole calendar invite. Check Wispr Flow for this: `get_meeting_participants_enriched` (who has `spoke: true`) plus the transcript's speaker labels. Leave out invitees who show up only as calendar attendees and never spoke. If a speaker label is generic (e.g. "Intero Digital", "Speaker 2"), use cues in the transcript (people addressed by name) to identify them. If you still can't tell who it is, leave them out rather than guess. Say which side each person is on (Veth Group vs. client).
 - **Don't add any closing note or sign-off.** In particular, don't add "Veth Team: Please check the subtask section…".
 
 ## 4. Subtasks
