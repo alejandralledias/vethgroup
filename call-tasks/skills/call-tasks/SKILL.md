@@ -1,0 +1,89 @@
+---
+name: call-tasks
+description: Log the day's client calls as Monday.com tasks for Veth Group. Use when Alejandra DL asks to "log today's calls", "create Monday tasks for my calls", "run call tasks", or "/call-tasks", or names a specific client call to turn into a task. Finds each call's notes (Wispr Flow first), creates a task in the All Tasks board under Call to Review with a formatted update and Veth subtasks, and DMs Alejandra Alaña on Slack.
+---
+
+# Call Tasks
+
+Turn Alejandra DL's client calls into Monday.com tasks that Alejandra Alaña will review and delegate.
+
+By default, handle **today's** calls (in Alejandra DL's time zone, Europe/Brussels). If the user names a date or a specific call, handle only that.
+
+## 1. Find the calls
+
+1. Check **Wispr Flow** first (`search_meetings`, filtered to the day and sorted by `start`). Then check **Monday AI Notetaker** (`explore_meetings`), **Google Calendar** and **Gemini notes** in Google Drive to catch calls Wispr Flow missed.
+2. Only log **client** calls that have **already happened** and have notes or a transcript. Skip internal meetings (Team Sync and other meetings with only @vethgroup.com attendees).
+3. If Wispr Flow didn't record a call, Alejandra DL may have recorded a voice note about it herself, usually titled "[Client] Tasks". Use its transcript as the source.
+   - If a note comes back empty, it may still be syncing. Check again with `get_meeting` (`view_transcript`) and `resolve_share_link`. If it's still empty, ask the user for the notes.
+   - **Never invent call content.**
+4. Read the full summary, action items and transcript where available, so the description and subtasks are accurate.
+5. Before creating anything, search the board for the title (e.g. `261218`) so you don't create duplicates.
+
+## 2. Create the task
+
+| Field | Value |
+|---|---|
+| Board | **All Tasks**, id `18422865461` (Veth Group Core workspace) |
+| Group | `group_mm6jkrje` ("All Tasks") |
+| Title | `Company Name — yymmdd`, e.g. `RJS Logistics — 261218` (em dash, call date) |
+| Status (`color_mm7y60j9`) | `Call to Review` |
+| Assigned By (`multiple_person_mm9knkgw`) | Alejandra DL, Monday user id `122282684` |
+| Assigned To (`multiple_person_mm7yn4mt`) | **Leave empty.** Alejandra Alaña assigns it later. |
+| Date Added (`date_mm8ckmgb`) | The call date |
+| Call Notes (`link_mma4pg2d`) | The Wispr Flow share link, only when there's a real call recording |
+
+If any create call fails because a column id is unknown, run `get_board_info` (columns only) and use the current ids.
+
+## 3. Updates section (task description)
+
+Post the description with `create_update` on the task. Use HTML with `<br>` line breaks and `•` bullets. Don't use `<p>` or `<ul>` tags, because they add extra spacing. Leave **exactly one blank line between sections** (`<br><br>`) and none inside a section.
+
+```
+<a href="WISPR_SHARE_LINK">Wispr Flow recording</a><br><br>
+<strong>Task description:</strong><br>
+(Company Name). What happened on the call. Had a call with (Veth attendees) &amp; (client attendees).<br><br>
+<strong>Noteworthy highlights</strong><br>
+• short bullet<br>
+• short bullet<br><br>
+<strong>Main points agreed</strong><br>
+• short bullet, no long descriptions<br><br>
+<strong>Where the client stands</strong><br>
+Short paragraph.<br><br>
+<strong>Sentiment</strong><br>
+Sentiment of the call, if you can tell.
+```
+
+Rules:
+- Make the **"Wispr Flow recording"** line the first line, with the link embedded in the text. **Leave it out** when there's no Wispr Flow call recording, or when the source was Alejandra DL's own voice note.
+- In the attendee line, say which side each person is on (Veth Group vs. client). Use the people who actually spoke or attended, not everyone invited.
+- **Don't add any closing note or sign-off.** In particular, don't add "Veth Team: Please check the subtask section…".
+
+## 4. Subtasks
+
+- Create one subtask (`create_item` with `parentItemId`) for each thing **Veth Group** has to do after the call.
+- If something is waiting on the client (info, copy, approvals, a decision), still make it a Veth subtask, written as a follow-up, e.g. "Follow up with Jonathan for copy on the remaining industries". Someone at Veth has to chase it.
+- Keep each one short and specific (who, what, any numbers or dates that matter).
+- **Don't assign subtasks to anyone.**
+
+## 5. Wispr Flow access for Alejandra Alaña
+
+Alejandra Alaña needs access to every Wispr Flow call tied to a task you create. The Wispr Flow connector can't change sharing, so list those calls in the wrap-up and remind the user to share them manually: Wispr Flow app → Notetaker tab → menu (⋯) next to the meeting → Share → add Alejandra Alaña.
+
+## 6. Slack notification
+
+After each task **and** its subtasks are created, DM Alejandra Alaña on Slack (user id `U0AST54LE2V`, alejandra@vethgroup.com). Send one message per task, with this exact copy followed by the task link:
+
+```
+Hey! A new task has been logged into Monday for you to check out! ✨
+[Company Name — yymmdd](TASK_URL)
+```
+
+The Slack connector posts as the signed-in user, so the message comes from Alejandra DL's account. Mention that in the wrap-up.
+
+## 7. Wrap-up for the user
+
+Report briefly:
+- each task created (with link) and its subtasks
+- calls you skipped and why (no recording, not happened yet, internal)
+- Wispr Flow calls the user still needs to share with Alejandra Alaña
+- anything you couldn't do
