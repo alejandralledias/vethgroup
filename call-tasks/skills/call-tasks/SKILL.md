@@ -87,9 +87,22 @@ Rules:
 ## 4. Subtasks
 
 - Create one subtask (`create_item` with `parentItemId`) for each thing **Veth Group** has to do after the call.
-- If something is waiting on the client (info, copy, approvals, a decision), still make it a Veth subtask, written as a follow-up, e.g. "Follow up with Jonathan for copy on the remaining industries". Someone at Veth has to chase it.
-- Keep each one short and specific (who, what, any numbers or dates that matter).
+- If something is waiting on the client (info, copy, approvals, a decision), still make it a Veth subtask, written as a follow-up, e.g. "Get remaining industry copy from Jonathan". Someone at Veth has to chase it.
 - **Don't assign subtasks to anyone.**
+
+**Titles: short.** About 3–7 words, verb first, no details in the title. Examples: "Forward supplier list to Jesus", "Build NAICS industry lists", "Send Dec 23 meeting invite", "Get remaining industry copy from Jonathan".
+
+**Context goes in the subtask's Updates section.** Right after creating each subtask, post an update on it (use `create_updates` to post them all in one call) in this layout, with the same indentation rules as the task description:
+
+```
+<strong>Context</strong><br>
+I1 Why this exists: what was said on the call, by whom<br>
+I1 Key details: numbers, names, dates, files, links<br><br>
+<strong>What to deliver</strong><br>
+I1 The concrete outcome that counts as done
+```
+
+Write it so whoever picks up the subtask can act without listening to the call. Check facts against the transcript, not only the AI summary (summaries can mishear things, e.g. "72K contacts" vs. "$72K contracts").
 
 ## 5. Wispr Flow access for Alejandra Alaña
 
